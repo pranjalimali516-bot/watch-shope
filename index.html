@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shop stylish watches for every occasion." />
+  <title>TIMEPIECE — Watch Shop</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#" aria-label="Timepiece home">TIME<span>PIECE</span></a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#shop">Shop</a>
+      <a href="#about">Our story</a>
+    </nav>
+
+    <button class="cart-button" id="open-cart" type="button" aria-label="Open shopping cart">
+      Cart <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">TIMELESS BY DESIGN</p>
+        <h1>Make every<br />second count.</h1>
+        <p>Thoughtfully designed watches for wherever life takes you.</p>
+        <a class="button button-light" href="#shop">Explore watches</a>
+      </div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE COLLECTION</p>
+          <h2>Find your timepiece</h2>
+        </div>
+        <p class="results-count" id="results-count"></p>
+      </div>
+
+      <div class="shop-controls">
+        <label class="search-label" for="search-input">Search</label>
+        <input id="search-input" type="search" placeholder="Search watches..." />
+
+        <label class="visually-hidden" for="category-filter">Filter by category</label>
+        <select id="category-filter">
+          <option value="all">All watches</option>
+          <option value="Classic">Classic</option>
+          <option value="Sport">Sport</option>
+          <option value="Minimal">Minimal</option>
+        </select>
+
+        <label class="visually-hidden" for="sort-select">Sort products</label>
+        <select id="sort-select">
+          <option value="featured">Featured</option>
+          <option value="price-low">Price: low to high</option>
+          <option value="price-high">Price: high to low</option>
+          <option value="name">Name: A to Z</option>
+        </select>
+      </div>
+
+      <div class="product-grid" id="product-grid"></div>
+      <p class="empty-message" id="empty-message" hidden>No watches match your search.</p>
+    </section>
+
+    <section class="about-section" id="about">
+      <p class="eyebrow">MADE TO LAST</p>
+      <h2>Good design stands the test of time.</h2>
+      <p>
+        We believe a great watch should be simple, reliable, and made to be worn
+        every day. Discover considered designs for all the moments that matter.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="logo" href="#">TIME<span>PIECE</span></a>
+    <p>© <span id="current-year"></span> TIMEPIECE. All rights reserved.</p>
+  </footer>
+
+  <div class="overlay" id="overlay" hidden></div>
+
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-header">
+      <h2>Your cart</h2>
+      <button class="icon-button" id="close-cart" type="button" aria-label="Close cart">×</button>
+    </div>
+
+    <div class="cart-items" id="cart-items"></div>
+
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Subtotal</span>
+        <strong id="cart-total">$0.00</strong>
+      </div>
+      <p class="cart-note">Shipping and taxes calculated at checkout.</p>
+      <button class="button button-dark checkout-button" id="checkout-button" type="button">
+        Checkout
+      </button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
